@@ -1,0 +1,38 @@
+<UserControl x:Class="Seal.Views.DevicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,8,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Devices" Style="{StaticResource PageTitle}"/>
+        <TextBlock Grid.Row="1" Text="Devices this PC can see on the local subnet. The first list is who it has talked to recently. Scan the subnet to wake quieter devices. This is the local network, not a list of every radio in the house." Style="{StaticResource PageSub}"/>
+        <DockPanel Grid.Row="2" Margin="0,14,0,10">
+            <Button DockPanel.Dock="Right" Content="{Binding ScanButtonLabel}" Command="{Binding ScanCommand}" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0"/>
+            <Grid>
+                <TextBox Text="{Binding DeviceQuery, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Filter by address, name, or vendor" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{StaticResource FaintBrush}"
+                           Visibility="{Binding DeviceQuery, Converter={StaticResource NullToVis}, ConverterParameter=invert}"/>
+            </Grid>
+        </DockPanel>
+        <DockPanel Grid.Row="3" LastChildFill="True">
+            <TextBlock DockPanel.Dock="Top" Text="{Binding DeviceCountText}" Foreground="{StaticResource FaintBrush}" Margin="0,0,0,8"/>
+            <TextBlock Text="Nothing matches." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource FaintBrush}"
+                       Visibility="{Binding HasNoDevices, Converter={StaticResource BoolToVis}}"/>
+            <DataGrid ItemsSource="{Binding VisibleDevices}" Visibility="{Binding HasNoDevices, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ADDRESS" Binding="{Binding Ip}" Width="132" ElementStyle="{StaticResource MonoCell}"/>
+                    <DataGridTextColumn Header="NAME" Binding="{Binding HostName}" Width="*"/>
+                    <DataGridTextColumn Header="VENDOR" Binding="{Binding Vendor}" Width="170"/>
+                    <DataGridTextColumn Header="MAC" Binding="{Binding Mac}" Width="188" ElementStyle="{StaticResource MonoCell}"/>
+                    <DataGridTextColumn Header="ADAPTER" Binding="{Binding AdapterName}" Width="72"/>
+                    <DataGridTextColumn Header="STATE" Binding="{Binding State}" Width="96"/>
+                    <DataGridTextColumn Header="ROLE" Binding="{Binding Role}" Width="84"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

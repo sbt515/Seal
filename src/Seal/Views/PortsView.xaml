@@ -1,0 +1,42 @@
+<UserControl x:Class="Seal.Views.PortsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,8,28,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Ports" Style="{StaticResource PageTitle}"/>
+        <TextBlock Grid.Row="1" Text="Ports this PC has open, and connections it is using. Listening means a program is waiting. Established means a conversation is underway. Both are normal for Windows and the apps you have open." Style="{StaticResource PageSub}"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,14,0,0">
+            <ToggleButton Content="Listening" Style="{StaticResource Chip}" IsChecked="{Binding ShowListening}"/>
+            <ToggleButton Content="Established" Style="{StaticResource Chip}" IsChecked="{Binding ShowEstablished}"/>
+            <ToggleButton Content="Other TCP" Style="{StaticResource Chip}" IsChecked="{Binding ShowOtherTcp}"/>
+            <ToggleButton Content="UDP" Style="{StaticResource Chip}" IsChecked="{Binding ShowUdp}"/>
+        </StackPanel>
+        <Grid Grid.Row="3" Margin="0,12,0,10" MaxWidth="520" HorizontalAlignment="Left">
+            <TextBox Text="{Binding PortQuery, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Filter by process, port, or address" Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{StaticResource FaintBrush}"
+                       Visibility="{Binding PortQuery, Converter={StaticResource NullToVis}, ConverterParameter=invert}"/>
+        </Grid>
+        <DockPanel Grid.Row="4" LastChildFill="True">
+            <TextBlock DockPanel.Dock="Top" Text="{Binding PortCountText}" Foreground="{StaticResource FaintBrush}" Margin="0,0,0,8"/>
+            <TextBlock Text="Nothing matches these filters." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource FaintBrush}"
+                       Visibility="{Binding HasNoPorts, Converter={StaticResource BoolToVis}}"/>
+            <DataGrid ItemsSource="{Binding VisiblePorts}" Visibility="{Binding HasNoPorts, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="PROTO" Binding="{Binding Protocol}" Width="64"/>
+                    <DataGridTextColumn Header="LOCAL" Binding="{Binding Local}" Width="*" ElementStyle="{StaticResource MonoCell}"/>
+                    <DataGridTextColumn Header="REMOTE" Binding="{Binding Remote}" Width="*" ElementStyle="{StaticResource MonoCell}"/>
+                    <DataGridTextColumn Header="STATE" Binding="{Binding State}" Width="104"/>
+                    <DataGridTextColumn Header="SERVICE" Binding="{Binding Service}" Width="130"/>
+                    <DataGridTextColumn Header="PROCESS" Binding="{Binding Process}" Width="1.5*"/>
+                    <DataGridTextColumn Header="PID" Binding="{Binding PidText}" Width="64" ElementStyle="{StaticResource MonoCell}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,168 @@
+<UserControl x:Class="Seal.Views.OverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,8,28,28">
+            <TextBlock Text="Overview" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="What this PC is using right now: the link to the router, the latency, and the traffic already on the wire." Style="{StaticResource PageSub}"/>
+            <TextBlock Text="{Binding PublicLine}" Margin="0,10,0,0" Foreground="{StaticResource MutedBrush}"/>
+
+            <Grid Margin="0,18,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="To the router" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock Text="{Binding RouterPingHeadline}" FontSize="28" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        <TextBlock Text="{Binding RouterPingDetail}" Style="{StaticResource Quiet}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0">
+                    <StackPanel>
+                        <TextBlock Text="To the internet" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock Text="{Binding InternetPingHeadline}" FontSize="28" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        <TextBlock Text="{Binding InternetPingDetail}" Style="{StaticResource Quiet}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}" Margin="4,0">
+                    <StackPanel>
+                        <TextBlock Text="Link speed" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock Text="{Binding LinkHeadline}" FontSize="28" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        <TextBlock Text="{Binding LinkDetail}" Style="{StaticResource Quiet}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="3" Style="{StaticResource Card}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="In use" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock Text="{Binding UsageHeadline}" FontSize="28" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        <TextBlock Text="{Binding UsageDetail}" Style="{StaticResource Quiet}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.25*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="No active adapter" FontSize="16" FontWeight="SemiBold"
+                                   Visibility="{Binding Primary, Converter={StaticResource NullToVis}, ConverterParameter=invert}"/>
+                        <StackPanel Visibility="{Binding Primary, Converter={StaticResource NullToVis}}">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="{Binding Primary.StatusLabel, Converter={StaticResource StatusColor}}" CornerRadius="99" Padding="8,2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Primary.Kind}" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{Binding Primary.StatusLabel, Converter={StaticResource StatusColor}, ConverterParameter=fg}"/>
+                                </Border>
+                                <TextBlock Text="{Binding Primary.StatusLabel}" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
+                                <TextBlock Text="Primary path" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource FaintBrush}"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding Primary.Wifi.Ssid}" FontSize="22" FontWeight="SemiBold" Margin="0,12,0,0"
+                                       Visibility="{Binding Primary.Wifi.Ssid, Converter={StaticResource NullToVis}}"/>
+                            <TextBlock Text="{Binding Primary.Description}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+
+                            <Grid Margin="0,16,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Margin="0,0,12,12" Visibility="{Binding Primary.Wifi, Converter={StaticResource NullToVis}}">
+                                    <TextBlock Text="Signal" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock Text="{Binding Primary.Wifi.SignalText}" Style="{StaticResource Mono}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,0,12" Visibility="{Binding Primary.Wifi, Converter={StaticResource NullToVis}}">
+                                    <TextBlock Text="Radio" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock Text="{Binding Primary.Wifi.RadioLine}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Margin="0,0,12,12">
+                                    <TextBlock Text="Link to router" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock Text="{Binding Primary.LinkLine}" Style="{StaticResource Mono}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,12">
+                                    <TextBlock Text="Hardware maximum" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock Text="{Binding Primary.Capacity.Summary}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" Margin="0,0,12,12">
+                                    <TextBlock Text="Address" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock Text="{Binding Primary.AddressLine}" Style="{StaticResource Mono}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,12">
+                                    <TextBlock Text="Router" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock Text="{Binding RouterLine}" Style="{StaticResource Mono}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="3" Margin="0,0,12,0">
+                                    <TextBlock Text="DNS" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock Text="{Binding Primary.Dns}" Style="{StaticResource Mono}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="3" Grid.Column="1">
+                                    <TextBlock Text="Driver" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock Text="{Binding Primary.DriverLine}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Notes" Style="{StaticResource Eyebrow}"/>
+                        <ItemsControl ItemsSource="{Binding AllFindings}" Margin="0,12,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="3" CornerRadius="2" Margin="0,2,10,2" Background="{Binding Severity, Converter={StaticResource SevBrush}}"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource Quiet}" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock Text="Other adapters" Style="{StaticResource Eyebrow}" Margin="0,22,0,8"/>
+            <ItemsControl ItemsSource="{Binding OtherAdapters}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="240"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Kind}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding StatusLabel}" VerticalAlignment="Center"
+                                           Foreground="{Binding StatusLabel, Converter={StaticResource StatusColor}, ConverterParameter=fg}"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Description}" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Grid.Column="3" Text="{Binding LinkLine}" Style="{StaticResource Mono}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="No other physical adapters." Foreground="{StaticResource FaintBrush}"
+                       Visibility="{Binding HasOtherAdapters, Converter={StaticResource BoolToVis}, ConverterParameter=invert}"/>
+            <CheckBox Content="{Binding ExtraLabel}" IsChecked="{Binding ShowExtra}" Margin="0,8,0,0" Foreground="{StaticResource MutedBrush}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

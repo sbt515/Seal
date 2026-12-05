@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\seal.ico</ApplicationIcon>
+    <AssemblyName>Seal</AssemblyName>
+    <RootNamespace>Seal</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Seal</Product>
+    <Description>Network health check for this PC</Description>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Data\oui.txt" />
+    <EmbeddedResource Include="Data\oui.txt" />
+  </ItemGroup>
+</Project>

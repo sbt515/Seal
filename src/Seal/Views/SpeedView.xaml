@@ -1,0 +1,84 @@
+<UserControl x:Class="Seal.Views.SpeedView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,8,28,28">
+            <TextBlock Text="Speed" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Three different speeds get mixed together in conversation. The hardware maximum is what the adapter can negotiate. The link is what this PC and the router agreed on. The internet test is what is left after the plan and the path beyond the router." Style="{StaticResource PageSub}"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,18,0,0">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="{Binding SpeedButtonLabel}" Command="{Binding SpeedCommand}" Style="{StaticResource PrimaryButton}" VerticalAlignment="Top"/>
+                        <StackPanel>
+                            <TextBlock Text="Comparison" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock Text="{Binding SpeedStatus}" Margin="0,6,16,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding Meters}" Margin="0,8,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,14">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Value}" Style="{StaticResource Mono}"/>
+                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                    <Grid Height="8" Margin="0,6,0,0">
+                                        <Border Background="{StaticResource TrackBrush}" CornerRadius="4"/>
+                                        <Border CornerRadius="4" HorizontalAlignment="Left" Background="{Binding Kind, Converter={StaticResource KindBrush}}">
+                                            <Border.Width>
+                                                <MultiBinding Converter="{StaticResource BarWidth}">
+                                                    <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}"/>
+                                                    <Binding Path="Ratio"/>
+                                                </MultiBinding>
+                                            </Border.Width>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock Text="{Binding Hint}" Foreground="{StaticResource FaintBrush}" FontSize="12" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Border Width="10" Height="10" CornerRadius="2" Background="#FF6CB6FF" Margin="0,0,6,0"/>
+                        <TextBlock Text="Hardware" Foreground="{StaticResource FaintBrush}" FontSize="12" Margin="0,0,14,0"/>
+                        <Border Width="10" Height="10" CornerRadius="2" Background="#FF3DDCB5" Margin="0,0,6,0"/>
+                        <TextBlock Text="Link to router" Foreground="{StaticResource FaintBrush}" FontSize="12" Margin="0,0,14,0"/>
+                        <Border Width="10" Height="10" CornerRadius="2" Background="#FFE7B549" Margin="0,0,6,0"/>
+                        <TextBlock Text="Internet test" Foreground="{StaticResource FaintBrush}" FontSize="12"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Path to the router" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock Text="{Binding RouterPingHeadline}" FontSize="28" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                        <TextBlock Text="{Binding RouterPingDetail}" Style="{StaticResource Quiet}" Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding Primary.LinkLine}" Style="{StaticResource Mono}" Margin="0,12,0,0"/>
+                        <TextBlock Text="Ping measures delay. The link line is capacity between this PC and the router, shared with every other device on that radio or cable." Style="{StaticResource Quiet}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Path to the internet" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock Text="{Binding InternetPingHeadline}" FontSize="28" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                        <TextBlock Text="{Binding InternetPingDetail}" Style="{StaticResource Quiet}" Margin="0,4,0,0"/>
+                        <TextBlock Margin="0,12,0,0" Foreground="{StaticResource MutedBrush}">
+                            <Run Text="Web response "/>
+                            <Run Text="{Binding HttpLatencyText, Mode=OneWay}"/>
+                            <Run Text=" · "/>
+                            <Run Text="{Binding SpeedServerText, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock Text="{Binding SpeedNarrative}" Style="{StaticResource Quiet}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
